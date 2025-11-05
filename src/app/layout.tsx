@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: 'MORE BASED',
-  description: 'MORE CLANKER MORE BASED MORE COMMUNITY MORE GROWTH',
+  description: 'MORE CLANKER MORE BASED MORE CLACKIN MORE BANGERS ',
   openGraph: {
     title: 'MORE BASED',
     description: 'MORE CLANKER MORE BASED MORE COMMUNITY MORE GROWTH',

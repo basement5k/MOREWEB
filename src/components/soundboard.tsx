@@ -98,6 +98,7 @@ export default function Soundboard() {
             key={item.word}
             className={`transition-all duration-300 ${playing === item.word ? "scale-95" : "hover:scale-105 hover:-translate-y-2"} bg-transparent p-0`}
             onClick={() => playSound(item)}
+            aria-label={`Play ${item.word}`}
           >
             <div className="h-[60px] flex items-center">
               <Image

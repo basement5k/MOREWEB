@@ -1,0 +1,150 @@
+
+https://images.genius.com/34dff064ecd30cedcc715487be6e78e6.395x395x1.jpg
+https://images.genius.com/0d13c3cfbe37323a7ae3c350e79a8bfe.300x300x1.jpg
+https://images.genius.com/2cbc9bb9edae1ee4ef245e299538aaa7.300x300x1.jpg
+https://images.genius.com/3cd8ecc5952edc93b24b8677a9df841f.300x300x1.jpg
+https://images.genius.com/4cd4b112e331955bdad64b2cd8af2a93.300x300x1.jpg
+https://images.genius.com/8e31428ce9100fa4350c27e05244298b.300x300x1.png
+https://images.genius.com/8fd04728c744bc54901781dc47b070a1.300x300x1.jpg
+https://images.genius.com/9d5ddbb36bf61a3f69b7957f252b1d88.300x300x1.jpg
+https://images.genius.com/28ada1d36a3017d698a4c0dc27999d0c.300x300x1.jpg
+https://images.genius.com/46f345cc4af03f53754e166b7eb31688.300x300x1.jpg
+https://images.genius.com/77e2cb120fada3c527e03483c5686dd9.300x301x1.png
+https://images.genius.com/94ba08949d504627b15018cabcf7d295.300x300x1jpg
+https://images.genius.com/228a5a556f4b31f1794cdb47895953b9.300x300x1.png
+https://images.genius.com/0918ebe1beee23da5bdfa28463caf339.300x300x1.jpg
+https://images.genius.com/2053f484fd79ca53ff7d02ea4ea9cca8.300x300x1.jpg
+https://images.genius.com/3710d011ab29033a3f43ec06d2fcf6ab.300x297x1.png
+https://images.genius.com/4353c22c464642fe8ade6996e95182c5.300x300x1.png
+https://images.genius.com/5518a181d650bca2ed91af0676ac0535.300x300x1.jpg
+https://images.genius.com/41066f035ef9cf0b16b571269610ddab.300x300x1.jpg
+https://images.genius.com/108005f486a6b6719cba273d00c434d8.300x300x1.png
+https://images.genius.com/516942befe09b1d40bd7aea241270090.300x300x1.png
+https://images.genius.com/2460383c83e50bb8f427645d15a166b6.300x300x1.jpg
+https://images.genius.com/22154519572c8d088926a4125bdce5d7.300x300x1.jpg
+https://images.genius.com/a9f49988cec3dbc270bd7aa1f1eb6c74.300x300x1.png
+https://images.genius.com/ac63c2efecc63b6feeacad741dd4268a.300x300x1.jpg
+https://images.genius.com/b69c7e936ee7e74ca89fe74c4661f1eb.300x300x1.png
+https://images.genius.com/bd48eaf75651c5d440b99870e60f8eed.300x300x1.jpg
+https://images.genius.com/bf4b56753df2ec5b9a0411597b0fb337.300x300x1.jpg
+https://images.genius.com/c2ba053e6e5aladd84e1f50902d39fe6.300x300x1.jpg
+https://images.genius.com/c06fbf05321caf9f5e65982784dba74b.300x300x1.jpg
+https://images.genius.com/c7e6f6307ec15da471abaaab90b74595.300x300x1.png
+https://images.genius.com/c8da52c061fb751990263d220db6a4f0.300x300x1.jpg
+https://images.genius.com/c33d9d8c4eacfade1e9cd240f2220088.300x300x1.jpg
+https://images.genius.com/caa60e6a4fc245e83d9390115c9e5f5a.300x300x1.png
+https://images.genius.com/cb265f583144dd63336cc1c37e029eed.300x300x1.jpg
+https://images.genius.com/d2fef4e3399bec692c3f75defae3d2fc.300x300x1.jpg
+https://images.genius.com/e24cbb9cdea43c4ec943470f8603d033.300x300x1.jpg
+https://images.genius.com/e45b860f80d47baa39cb4dc88d30d8f3.300x300x1.png
+https://images.genius.com/e21257906c9ff266bf029f11c5db165f.300x300x1.jpg
+https://images.genius.com/eb5011d6a14dd56a11493b18d8bd57d8.300x300x1.jpg
+https://images.genius.com/eff1535b3a10658280aab43b8b5eb86c.300x300x1.png
+https://images.genius.com/fOfca7d05a5df23f2c613a0149e31630.300x300x1.jpg
+https://images.genius.com/f3d27a82939d34d0f300d26a4b3e639e.300x300x1.jpg
+https://images.genius.com/f4b2f828346fa218c673c13fcedf88a8.300x300x1.jpg
+
+import urllib.request
+import json
+import os
+import time
+
+# Lil B's MusicBrainz ID
+artist_id = "1550f952-c91b-40d7-9b4d-d26a259ee932"
+
+# Create folder for artwork
+folder = "lil_b_artwork"
+if not os.path.exists(folder):
+    os.makedirs(folder)
+
+print("Fetching Lil B's releases from MusicBrainz...")
+
+# Get all releases
+url = f"https://musicbrainz.org/ws/2/release?artist={artist_id}&limit=100&fmt=json"
+req = urllib.request.Request(url, headers={'User-Agent': 'LilBDownloader/1.0'})
+
+with urllib.request.urlopen(req) as response:
+    data = json.loads(response.read())
+
+releases = data['releases']
+print(f"Found {len(releases)} releases!\n")
+
+# Download cover art for each release
+count = 0
+success = 0
+
+for release in releases:
+    count += 1
+    release_id = release['id']
+    title = release['title']
+    
+    print(f"[{count}/{len(releases)}] {title}")
+    
+    # Make safe filename
+    safe_title = "".join(c if c.isalnum() else "_" for c in title)[:50]
+    filename = f"{folder}/{safe_title}_{release_id[:8]}.jpg"
+    
+    # Try to download cover art
+    try:
+        cover_url = f"https://coverartarchive.org/release/{release_id}/front-500"
+        urllib.request.urlretrieve(cover_url, filename)
+        print("  ✓ Downloaded!")
+        success += 1
+    except:
+        print("  ✗ No cover art available")
+    
+    time.sleep(0.5)  # Be nice to the server
+
+print(f"\n=== DONE ===")
+print(f"Successfully downloaded: {success}/{len(releases)}")
+print(f"Check the '{folder}' folder!")
+```
+
+3. **Save the file:**
+   - **Windows**: 
+     - File → Save As
+     - Save as type: "All Files"
+     - Name it: `download_lil_b.py`
+     - Save to Desktop
+   
+   - **Mac**:
+     - Format → Make Plain Text
+     - File → Save
+     - Name it: `download_lil_b.py`
+     - Save to Desktop
+
+---
+
+### Step 3: Run it!
+
+**Windows:**
+1. Open File Explorer
+2. Go to Desktop (where you saved the file)
+3. Hold `Shift` + Right-click in the empty space
+4. Click "Open PowerShell window here" or "Open command window here"
+5. Type: `python download_lil_b.py`
+6. Press Enter
+7. Watch it download! 🎉
+
+**Mac:**
+1. Open Terminal (Cmd+Space, type "terminal", Enter)
+2. Type: `cd Desktop`
+3. Press Enter
+4. Type: `python3 download_lil_b.py`
+5. Press Enter
+6. Watch it download! 🎉
+
+---
+
+## What you'll see:
+```
+Fetching Lil B's releases from MusicBrainz...
+Found 487 releases!
+
+[1/487] Rain in England
+  ✓ Downloaded!
+[2/487] 6 Kiss
+  ✗ No cover art available
+[3/487] I'm God
+  ✓ Downloaded!
+...
